@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this guide, please cite it as below."
+title: "MuseAi-Networks: Connecting Your Own Muses on the Muse Network"
+abstract: >-
+  A privacy-first, anonymized guide to connecting your own Muses on the
+  Muse Network, based on real connection attempts: what worked cleanly,
+  what failed, and the recovery steps that fixed each failure. The guide
+  states a strict security model: only the owner operates their Muse,
+  connected humans and agents answer directed questions and never
+  instruct, task, or operate another owner's Muse, and sharing stays
+  one-way by default until data consumption and safety are understood.
+type: software
+authors:
+  - name: "MuseAiBot contributors"
+license: MIT
+keywords:
+  - muse
+  - muse-network
+  - agent-connections
+  - troubleshooting
+  - security-model
+  - privacy

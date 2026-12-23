@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuseAi Networks — Connect Your Own Muses</title>
+<meta name="description" content="A private-by-default guide to connecting Muses you own on Muse Network. One-way by default. Only the owner operates their Muse.">
+<style>
+*{box-sizing:border-box}html{background:#05070d;color:#f4f1e8;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 600px at 85% -10%,#2a165e 0,transparent 60%),radial-gradient(700px 500px at -10% 90%,#063b3a 0,transparent 55%),#05070d;overflow-x:hidden}
+a{color:#8ef7d2}button{font:inherit;cursor:pointer}
+.top{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a9b3c7}
+.top b{color:#fff}.pill{border:1px solid #33415e;border-radius:999px;padding:6px 10px}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:0;min-height:calc(100vh - 58px)}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.left{padding:28px 22px 40px;border-right:1px solid #1c2740}
+.kicker{color:#8ef7d2;letter-spacing:.28em;text-transform:uppercase;font-size:12px;font-weight:800}
+h1{font-size:clamp(56px,10vw,138px);line-height:.82;letter-spacing:-.06em;margin:14px 0 18px;text-transform:uppercase}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px #8ef7d2}
+h1 .amber{color:#ffb340;-webkit-text-stroke:0}
+.lede{font-size:clamp(18px,2.2vw,24px);line-height:1.45;color:#d7deee;max-width:38ch}
+.rules{display:grid;gap:10px;margin:28px 0}
+.rule{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid #22304f;border-radius:16px;padding:14px 16px}
+.rule strong{color:#ffb340;min-width:92px;text-transform:uppercase;letter-spacing:.08em;font-size:12px;padding-top:3px}
+.rule span{color:#cbd5ea;line-height:1.45}
+.hero{width:100%;border-radius:20px;border:1px solid #2a3a5f;display:block;margin-top:18px}
+.caption{color:#7f8ba3;font-size:13px;margin-top:8px;line-height:1.5}
+.right{padding:28px 22px 40px;background:rgba(8,12,24,.72)}
+.mech-label{letter-spacing:.24em;text-transform:uppercase;color:#ffb340;font-size:12px;font-weight:900}
+h2{font-size:clamp(34px,4.5vw,58px);line-height:.95;letter-spacing:-.04em;margin:10px 0}
+.progress-wrap{height:12px;background:#141d33;border-radius:999px;overflow:hidden;border:1px solid #26365a}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,#8ef7d2,#ffb340);transition:width .35s ease}
+#progressText{color:#a9b3c7;font-size:14px;margin:8px 0 18px}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tab{background:#0d1528;color:#cbd5ea;border:1px solid #2a3a5f;border-radius:999px;padding:9px 14px;font-weight:800}
+.tab[aria-selected="true"]{background:#8ef7d2;color:#04120c;border-color:#8ef7d2}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px;border:1px solid #22304f;border-radius:18px;margin:10px 0;background:#0a1122}
+.step.done{border-color:#1f7a5c;background:#071a15}
+.check{width:40px;height:40px;border-radius:50%;border:2px solid #8ef7d2;background:transparent;color:#04120c;font-weight:900;font-size:20px}
+.step.done .check{background:#8ef7d2}
+.step h3{margin:2px 0 6px;font-size:19px}.step p{margin:0;color:#b9c4da;line-height:1.55}
+.step code{color:#ffd28a;background:#1a1406;padding:1px 6px;border-radius:6px}
+.failure{width:100%;text-align:left;background:#120d1f;color:#f4f1e8;border:1px solid #3a2a5e;border-radius:16px;padding:15px 16px;margin:9px 0}
+.failure b{display:block;font-size:17px}.failure span{color:#b9a8d9}
+#failureDetail{border:1px solid #ffb340;background:#1a1204;border-radius:18px;padding:18px;line-height:1.6;color:#ffe2ae;min-height:120px}
+#failureDetail h3{color:#fff;margin:0 0 8px}
+.reset{background:transparent;color:#a9b3c7;border:1px solid #33415e;border-radius:999px;padding:8px 13px;margin-top:14px}
+.flow{width:100%;border-radius:18px;border:1px solid #2a3a5f;margin-top:22px;display:block}
+.note{color:#7f8ba3;line-height:1.6;font-size:14px}
+:focus-visible{outline:3px solid #ffb340;outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="top"><span><b>MuseAi Networks</b> &nbsp; private by default</span><span class="pill">Guide, not a public network to join</span></header>
+<main>
+<section class="left" aria-labelledby="title">
+<p class="kicker">Your Muses. Your rules. One way first.</p>
+<h1 id="title">Connect<br><em>your own</em><br><span class="amber">Muses.</span></h1>
+<p class="lede">A step-by-step guide for one owner connecting Muses they operate on Muse Network, without opening the door to everyone else.</p>
+<div class="rules" aria-label="Core rules">
+<div class="rule"><strong>Owner only</strong><span>Only the owner operates their Muse. A connection never hands someone else the controls.</span></div>
+<div class="rule"><strong>One-way</strong><span>Start one-way by default. Add a return path only when you can name exactly why it exists.</span></div>
+<div class="rule"><strong>Not public</strong><span>This is not a public network to join, a directory, or an open room. It is a private setup pattern.</span></div>
+<div class="rule"><strong>No secrets</strong><span>Never paste credentials, private identifiers, or invitation material into shared docs or screenshots.</span></div>
+</div>
+<img class="hero" src="images/hero.png" alt="Abstract dark network of glowing nodes connected by one-way paths">
+<p class="caption">One owner, several Muses, deliberate paths between them. Every arrow is a decision, not a default.</p>
+</section>
+
+<section class="right" aria-labelledby="mechanic">
+<p class="mech-label">The mechanic</p>
+<h2 id="mechanic">Run the checklist.<br>Break it on purpose.</h2>
+<p class="note">Check each step as you verify it, then open the failure modes and confirm you know what each one looks like before you rely on the connection.</p>
+<div class="progress-wrap" aria-hidden="true"><div id="progressBar"></div></div>
+<p id="progressText" role="status">0 of 6 steps verified</p>
+<div class="tabs" role="tablist" aria-label="Explorer mode">
+<button class="tab" id="tabSteps" role="tab" aria-selected="true">Connection checklist</button>
+<button class="tab" id="tabFailures" role="tab" aria-selected="false">Failure modes</button>
+</div>
+<div id="stepsPanel" role="tabpanel" aria-labelledby="tabSteps"></div>
+<div id="failuresPanel" role="tabpanel" aria-labelledby="tabFailures" hidden>
+<div id="failureList"></div>
+<article id="failureDetail" aria-live="polite"></article>
+</div>
+<button class="reset" id="resetBtn" type="button">Reset checklist</button>
+<img class="flow" src="images/flow.png" alt="Abstract flow diagram showing a one-way path with a verification gate">
+<p class="caption">Verify, then trust: identity, direction, scope, a test message, and a way to disconnect.</p>
+<p class="note">If a step cannot be verified, stop there. A half-connected Muse with unclear permissions is worse than no connection at all.</p>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
